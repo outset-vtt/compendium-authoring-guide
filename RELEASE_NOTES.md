@@ -1,3 +1,8 @@
+# Authoring guide 0.4.1
+
+- `check:reading` accepts the reading-edition format names `outset-publication` and `outset-publication-book`, which Outset is moving to, as well as the existing `dm-harness-publication` and `dm-harness-publication-book`. Both spellings mean the same format 0.0.1, and a test validates every Barrowdale example under each.
+- The examples and guides keep the existing names until Outset itself writes the new ones.
+
 # Authoring guide 0.4.0
 
 - Replace the Emberwatch and Lantern Marsh examples with Barrowdale, one traditionally themed set of twelve entries: a Goblin Raider, a legendary Barrow Wight, the Hill Folk species, the Dale Guide background, an Amulet of Warding, a Boar Spear, Barrow Mail, a Healing Draught, the Keen Watcher feat and the spells Flame Dart, Winter's Breath and Hearth Blessing. Every mechanic the previous sets exercised is still exercised, under names a homebrewer recognizes before reading a field.

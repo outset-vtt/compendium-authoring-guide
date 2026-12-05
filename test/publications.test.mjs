@@ -16,6 +16,18 @@ test('complete original corpus validates', () => {
   const result = validateCorpus(files, packs);
   assert.equal(result.documents, 4); assert.equal(result.books, 1);
 });
+test('every example validates identically under the old and new format names', () => {
+  const renamed = Object.fromEntries(Object.entries(files).map(([name, text]) => [name, text
+    .replace(/^format: "?dm-harness-publication-book"?$/m, 'format: outset-publication-book')
+    .replace(/^format: "?dm-harness-publication"?$/m, 'format: "outset-publication"')]));
+  assert.ok(Object.values(renamed).every((text) => /^format: "?outset-publication(-book)?"?$/m.test(text)));
+  assert.deepEqual(validateCorpus(renamed, packs), validateCorpus(files, packs));
+});
+test('unknown format names fail', () => {
+  assert.throws(() => validateCorpus(change(item, /^format: [^\n]+$/m, 'format: "other-publication"'), packs), /Unsupported publication format/);
+  const book = Object.keys(files).find((name) => name.endsWith('.book.md'));
+  assert.throws(() => validateCorpus(change(book, /^format: [^\n]+$/m, 'format: other-publication-book'), packs), /Invalid book outline format/);
+});
 test('stale entry and pack bindings fail', () => {
   assert.throws(() => validateCorpus(change(item, /entry-[0-9a-f]+/, 'entry-0000000000000000'), packs), /changed source/);
   assert.throws(() => validateCorpus(change(intro, /pack-[0-9a-f]+/, 'pack-0000000000000000'), packs), /changed source/);
