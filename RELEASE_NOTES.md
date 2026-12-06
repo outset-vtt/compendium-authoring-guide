@@ -1,3 +1,7 @@
+# Authoring guide 0.4.2
+
+- The Barrowdale reading editions and the reading editions guide use the format names Outset now writes: `outset-publication` and `outset-publication-book`. Files with the earlier `dm-harness-` names still validate and import unchanged.
+
 # Authoring guide 0.4.1
 
 - `check:reading` accepts the reading-edition format names `outset-publication` and `outset-publication-book`, which Outset is moving to, as well as the existing `dm-harness-publication` and `dm-harness-publication-book`. Both spellings mean the same format 0.0.1, and a test validates every Barrowdale example under each.

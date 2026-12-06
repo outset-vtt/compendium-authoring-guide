@@ -1,5 +1,5 @@
 ---
-format: "dm-harness-publication"
+format: "outset-publication"
 version: "0.0.1"
 id: "barrowdale-item-amulet-of-warding"
 title: "Amulet of Warding"

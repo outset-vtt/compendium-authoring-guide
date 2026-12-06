@@ -12,7 +12,7 @@ A `*.publication.md` file starts with strict YAML frontmatter:
 
 ```yaml
 ---
-format: dm-harness-publication
+format: outset-publication
 version: 0.0.1
 id: my-book-item-amulet
 title: Amulet
@@ -65,7 +65,7 @@ Raw HTML, images, scripts, general code fences, reference-style links, uneven ta
 
 ## Books
 
-A `*.book.md` file contains only YAML frontmatter, with `format: dm-harness-publication-book`, `version: 0.0.1`, `id`, `title`, and `chapters`. Each chapter has an ID, title, and ordered document IDs. See the [complete outline](../examples/barrowdale/editions/barrowdale.book.md).
+A `*.book.md` file contains only YAML frontmatter, with `format: outset-publication-book`, `version: 0.0.1`, `id`, `title`, and `chapters`. Each chapter has an ID, title, and ordered document IDs. See the [complete outline](../examples/barrowdale/editions/barrowdale.book.md).
 
 Document membership is explicit. Missing documents, repeated placement, duplicate book IDs, and duplicate chapter IDs within a book fail validation. Book order never bypasses a document's source bindings.
 
@@ -76,3 +76,5 @@ The root entry hash and all declared source-pack hashes must match the supplied 
 ## Referencing the SRD base
 
 Copy SRD entry IDs and hashes from the exact compiled base you used. Supply both the homebrew and relevant SRD packs to the validator when linking across them. The example snapshot intentionally contains only Barrowdale; it does not stand in for the SRD catalog. Preserve source-pack bindings when an edition derives content from SRD data, along with the original attribution.
+
+Files written before Outset renamed these formats say `dm-harness-publication` and `dm-harness-publication-book`. Outset and `check:reading` read both names the same way, so those files need no change.

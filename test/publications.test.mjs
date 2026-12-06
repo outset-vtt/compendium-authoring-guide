@@ -18,9 +18,9 @@ test('complete original corpus validates', () => {
 });
 test('every example validates identically under the old and new format names', () => {
   const renamed = Object.fromEntries(Object.entries(files).map(([name, text]) => [name, text
-    .replace(/^format: "?dm-harness-publication-book"?$/m, 'format: outset-publication-book')
-    .replace(/^format: "?dm-harness-publication"?$/m, 'format: "outset-publication"')]));
-  assert.ok(Object.values(renamed).every((text) => /^format: "?outset-publication(-book)?"?$/m.test(text)));
+    .replace(/^format: "?outset-publication-book"?$/m, 'format: dm-harness-publication-book')
+    .replace(/^format: "?outset-publication"?$/m, 'format: "dm-harness-publication"')]));
+  assert.ok(Object.values(renamed).every((text) => /^format: "?dm-harness-publication(-book)?"?$/m.test(text)));
   assert.deepEqual(validateCorpus(renamed, packs), validateCorpus(files, packs));
 });
 test('unknown format names fail', () => {

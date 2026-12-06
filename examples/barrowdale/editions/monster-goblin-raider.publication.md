@@ -1,5 +1,5 @@
 ---
-format: "dm-harness-publication"
+format: "outset-publication"
 version: "0.0.1"
 id: "barrowdale-monster-goblin-raider"
 title: "Goblin Raider"

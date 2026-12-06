@@ -1,5 +1,5 @@
 ---
-format: dm-harness-publication-book
+format: outset-publication-book
 version: 0.0.1
 id: barrowdale-book
 title: Barrowdale
